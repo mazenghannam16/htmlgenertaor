@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مولد الروابط الديناميكي</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      direction: rtl;
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      background: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 15px auto;
+      max-width: 600px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    .link-input {
+      margin: 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .link-input input[type="text"] {
+      flex: 1;
+      padding: 8px;
+      border: 2px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+      text-align: left;
+      direction: ltr;
+    }
+    .link-input button {
+      margin-left: 10px;
+      padding: 8px 12px;
+      background-color: #dc3545;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .btn-add {
+      background-color: #28a745;
+      color: white;
+    }
+    .btn-add:hover {
+      background-color: #218838;
+    }
+    .btn-generate {
+      background-color: #007bff;
+      color: white;
+    }
+    .btn-generate:hover {
+      background-color: #0056b3;
+    }
+    .btn-reset {
+      background-color: #dc3545;
+      color: white;
+    }
+    .btn-reset:hover {
+      background-color: #c82333;
+    }
+    .result {
+      margin-top: 20px;
+      text-align: left;
+    }
+    .result-item {
+      margin-bottom: 10px;
+      padding: 8px;
+      background: #f8f9fa;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .copy-btn {
+      padding: 5px 10px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>مولد الروابط الديناميكي</h2>
+  <!-- حاوية حقول الإدخال -->
+  <div id="linkContainer">
+    <div class="link-input">
+      <input type="text" placeholder="أدخل الرابط هنا" class="linkField">
+    </div>
+  </div>
+  <!-- زر لإضافة حقل رابط جديد -->
+  <button class="btn btn-add" onclick="addLinkField()">إضافة رابط</button>
+  <!-- زر توليد الروابط -->
+  <button class="btn btn-generate" onclick="generateUrls()">توليد الروابط</button>
+  <!-- زر إعادة تعيين الحقول -->
+  <button class="btn btn-reset" onclick="resetFields()">إعادة تعيين</button>
+</div>
+
+<div class="container" id="outputContainer" style="display: none;">
+  <h2>الروابط الناتجة (<span id="linkCount"></span>)</h2>
+  <div id="resultUrls" class="result"></div>
+</div>
+
+<script>
+  // دالة لإضافة حقل رابط جديد
+  function addLinkField() {
+    var container = document.getElementById('linkContainer');
+    var div = document.createElement('div');
+    div.className = 'link-input';
+    
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.placeholder = 'أدخل الرابط هنا';
+    input.className = 'linkField';
+    
+    // زر حذف الحقل في حال أردت إزالة رابط مُضاف
+    var removeBtn = document.createElement('button');
+    removeBtn.innerText = 'حذف';
+    removeBtn.onclick = function() {
+      container.removeChild(div);
+    };
+    
+    div.appendChild(input);
+    div.appendChild(removeBtn);
+    container.appendChild(div);
+  }
+  
+  // دالة لتوليد الروابط بناءً على القاعدة المحددة
+  function generateUrls() {
+    var fields = document.querySelectorAll('.linkField');
+    var oldBase = "https://vbn2.t4ce4ma.shop/";
+    var newBase = "https://kareemeelgzar12.serv00.net/MezoTV/app/wecima.php?url=";
+    var resultsContainer = document.getElementById('resultUrls');
+    resultsContainer.innerHTML = "";
+    var count = 0;
+    
+    fields.forEach(function(field) {
+      var url = field.value.trim();
+      if(url !== "") {
+        count++;
+        var newUrl = "";
+        if (url.indexOf(oldBase) === 0) {
+          newUrl = newBase + url.substring(oldBase.length);
+        } else {
+          newUrl = "❌ الرابط غير صحيح: " + url;
+        }
+        
+        var div = document.createElement('div');
+        div.className = 'result-item';
+        
+        var span = document.createElement('span');
+        span.innerText = newUrl;
+        div.appendChild(span);
+        
+        // إضافة زر نسخ إذا كان الرابط صالحاً
+        if(newUrl.startsWith("https")) {
+          var copyBtn = document.createElement('button');
+          copyBtn.innerText = 'نسخ';
+          copyBtn.className = 'copy-btn';
+          copyBtn.onclick = function() {
+            navigator.clipboard.writeText(newUrl)
+              .catch(err => console.error("خطأ في النسخ:", err));
+          };
+          div.appendChild(copyBtn);
+        }
+        
+        resultsContainer.appendChild(div);
+      }
+    });
+    document.getElementById('linkCount').innerText = count;
+    document.getElementById('outputContainer').style.display = count > 0 ? "block" : "none";
+  }
+  
+  // دالة إعادة تعيين الحقول والنتائج
+  function resetFields() {
+    document.getElementById('linkContainer').innerHTML = '<div class="link-input"><input type="text" placeholder="أدخل الرابط هنا" class="linkField"></div>';
+    document.getElementById('resultUrls').innerHTML = "";
+    document.getElementById('outputContainer').style.display = "none";
+  }
+</script>
+
+</body>
+</html>
